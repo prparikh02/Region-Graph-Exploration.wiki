@@ -53,7 +53,57 @@ Bob >> 101 112 201 300 305 401
 ```
 Note the delimiter `` >> ``.
 
-The first thing we want to do is create the REGION GRAPH.
+### Creating the Region Graph
+
+Using the ``create_region_graph.py`` script, we produce:
+* ``regions``: set intersections (simplified)
+* ``elem_associations``: a reverse map of ``element_id`` to list of ``set_id``'s that contain ``element_id``
+* ``adjacency``: connections between regions
+
+Up-to-date usage instructions for this particular script can be found using:
+
+```
+python scripts/create_region_graph.py -h
+```
+For our example, we'll go ahead and run:
+
+```
+python scripts/create_region_graph.py \
+study_plan.txt study_plan \
+--regions-connection next-highest-depth
+```
+
+Given these set of command-line arguments, the script will produce these files:
+
+```
+study_plan_adjacency.txt   // plain-text adjacency between where vertices are region_id's
+study_plan_graph.gt        // the region graph in graph-tool file format
+study_plan_regions.pkl     // mapping with data associated with each region
+study_plan_elem_assoc.pkl  // reverse mapping of element_id to list of set_id's
+```
+
+### Creating the Hierarchy Tree
+
+Using the ``create_tree.py`` script, we will produce a Hierarchical Partitioning Tree that effectively decomposes the input region graph into smaller pieces without loss of information regarding the original graph.
+
+Up-to-date usage instructions for this particular script can be found using:
+
+```
+python scripts/create_tree.py -h
+```
+For our example, we'll go ahead and run:
+
+```
+python scripts/create_tree.py \
+study_plan_graph.gt study_plan_tree \
+--threshold 32
+```
+
+Given these set of command-line arguments, the script will produce these files:
+
+```
+study_plan_tree.pkl  // pickled Hierarchical Partitioning Tree
+```
 
 ## FAQ
 
