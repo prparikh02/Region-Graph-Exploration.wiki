@@ -128,7 +128,16 @@ We are now finished with the scripts.
 
 ### Adding Graphs and Trees to the Platform
 
-TODO
+To have the your graph and hierarchy tree show up on the platform UI, you need to move the graph file, ``study_plan_graph.gt``, to the ``app/data/graphs/`` directory and the tree file, ``study_plan_tree.pkl``, to the ``app/data/trees/`` directory.
+
+### Running Locally
+
+We are ready to run. From the project root directory:
+
+```
+python run.py
+```
+and point your browser (tested on Firefox 50+ and Chrome only) to ``127.0.0.1:5000``.
 
 ## FAQ
 
@@ -137,3 +146,9 @@ No. What you choose to be a set is entirely up to you. For example, your sets co
 
 ### Is there a constraint on what I define my elements to represent?
 See above.
+
+### How do I use this UI?
+See the UI Usage wiki.
+
+### Development
+For explanations on code structure, development, known bugs, etc. visit the Development Wiki.
