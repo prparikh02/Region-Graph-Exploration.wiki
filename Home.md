@@ -105,6 +105,31 @@ Given these set of command-line arguments, the script will produce these files:
 study_plan_tree.pkl  // pickled Hierarchical Partitioning Tree
 ```
 
+
+### Populating MongoDB
+
+We now will populate our database with the newly computed regions. Our running example will use a database named ``study_plan``. At this point, our ``study_plan`` database already has a collection called ``elements`` as described above.  To create the ``regions`` collection, run:
+
+```
+python scripts/mongo_populate_regions.py study_plan_regions.pkl study_plan
+```
+
+For information about the script, run with the ``-h`` flag.
+
+We will also need to load the reverse element mapping contained in ``study_plan_elem_assoc.pkl`` into MongoDB. To do this, simply run:
+
+```
+python scripts/mongo_update_elements.py study_plan_elem_assoc.pkl study_plan
+```
+
+Please ensure that the ``elements`` collection is, indeed, present in the ``study_plan`` database.
+
+We are now finished with the scripts.
+
+### Adding Graphs and Trees to the Platform
+
+TODO
+
 ## FAQ
 
 ### Is there a constraint on what I define my sets to represent?
