@@ -113,7 +113,7 @@ We now will populate our database with the newly computed regions. Our running e
 {
     'elements': {
                     '_id': __
-                    'contents': __
+                    'content': __
                 }
 }
 ```
@@ -141,7 +141,7 @@ We are now finished with the scripts. The schema should now look something like:
 {
     'elements': {
                     '_id': ...,
-                    'contents': { ... }
+                    'content': { ... }
                     'associations': [ ... ]
                 },
     'regions': {
