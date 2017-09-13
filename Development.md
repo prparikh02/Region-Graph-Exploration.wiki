@@ -12,7 +12,7 @@ The project structure follows the typical Flask paradigm [as defined here](http:
 
 ### Net Clustering
 
-Clustering graph views uses a technique called `Net Clustering`. This portion of the project is written in C++ and a separate repo can be found here: [Net Clustering](https://github.com/KirtimanS/Net-Clustering).
+Clustering graph views uses a technique called `Net Clustering`. This portion of the project is written in C++ and a separate repo can be found here: [Net Clustering](https://github.com/KirtimanS/Net-Clustering). Any new clustering methods compiled from source can be placed into the `app/bin/cluster_methods` directory (please have a `.bin` extension). The UI will detect binaries in that directory and allow you to cluster using them.
 
 ## Functional Documentation
 
