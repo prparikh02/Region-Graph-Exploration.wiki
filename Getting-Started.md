@@ -167,6 +167,15 @@ python run.py
 ```
 and point your browser (tested on Firefox 50+ and Chrome only) to ``127.0.0.1:5000``.
 
+Don't forget to turn on your MongoDB instance:
+
+```
+mongod
+```
+or
+```
+```
+
 ## FAQ
 
 ### Is there a constraint on what I define my sets to represent?
