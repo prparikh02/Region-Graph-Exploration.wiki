@@ -174,6 +174,7 @@ mongod
 ```
 or
 ```
+mongod --dbpath /path/to/db
 ```
 
 ## FAQ
