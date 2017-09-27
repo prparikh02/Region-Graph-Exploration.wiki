@@ -177,6 +177,14 @@ or
 mongod --dbpath /path/to/db
 ```
 
+**IMPORTANT**
+At the module-level of `Database_Handlers.py` make a CODE CHANGE to set the database name to your database. This ideally should be done automatically via a flag at runtime, but is not implemented. It should look something like this:
+```
+db = client['study_plan']
+elements_coll = db['elements']
+regions_coll = db['regions']
+```
+
 ## FAQ
 
 ### Is there a constraint on what I define my sets to represent?
